@@ -4720,3 +4720,130 @@ textarea {
   font-weight: 700;
   color: var(--heat-700);
 }
+
+/* 학습 확인 화면(2026-12-13, components/learning-review.tsx) */
+.learn-panel h2 {
+  margin-top: 8px;
+}
+.learn-panel h3.learn-subtitle {
+  margin: 24px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.learn-meta {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  background: var(--gray-25, var(--gray-0));
+}
+.learn-meta .repo-form {
+  margin-top: 6px;
+}
+.learn-start {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.learn-message {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+.learn-error {
+  color: var(--red-500);
+  font-size: 13px;
+}
+.learn-form {
+  display: grid;
+  gap: 12px;
+}
+.project-panel ol.learn-questions {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  gap: 16px;
+}
+.learn-questions li {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.learn-questions label,
+.learn-q {
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--gray-900);
+}
+.project-panel p.learn-q {
+  margin: 0;
+  color: var(--gray-900);
+}
+.learn-no {
+  display: inline-block;
+  min-width: 28px;
+  color: var(--heat-500);
+  font-weight: 700;
+}
+.learn-questions textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  background: var(--gray-25, var(--gray-0));
+  font: inherit;
+  resize: vertical;
+}
+.project-panel p.learn-answer {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gray-300);
+  background: var(--gray-50);
+  white-space: pre-wrap;
+}
+.project-panel p.learn-feedback {
+  margin: 0;
+}
+.project-panel p.learn-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.learn-verdict {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.learn-verdict.ok {
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+  color: var(--good);
+}
+.learn-verdict.partial {
+  background: color-mix(in srgb, var(--heat-500) 16%, transparent);
+  color: var(--heat-600);
+}
+.learn-verdict.missing {
+  background: color-mix(in srgb, var(--red-500) 14%, transparent);
+  color: var(--red-500);
+}
+.learn-gaps {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px dashed var(--gray-300);
+  border-radius: 8px;
+}
+.learn-history {
+  margin-top: 20px;
+}
+.project-panel .learn-history ul {
+  list-style: none;
+  padding-left: 0;
+}

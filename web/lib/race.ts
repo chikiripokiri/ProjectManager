@@ -42,11 +42,12 @@ export function dayProgress(dayStart: string, nowMs: number) {
   return Math.min(1, Math.max(0, (nowMs - Date.parse(dayStart)) / DAY_MS));
 }
 
-export type View = 'home' | 'tasks' | 'project';
+export type View = 'home' | 'tasks' | 'project' | 'learn';
 const VIEWS: Record<string, { view: View; mine: boolean }> = {
   home: { view: 'home', mine: false },
   tasks: { view: 'tasks', mine: false },
   project: { view: 'project', mine: false },
+  learn: { view: 'learn', mine: false },
   // 2026-10-05 이전 메뉴 7개. 북마크·공유 링크를 새 메뉴로 연다.
   today: { view: 'home', mine: false },
   team: { view: 'home', mine: false },

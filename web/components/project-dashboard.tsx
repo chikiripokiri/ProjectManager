@@ -14,6 +14,7 @@ import { RaceHome, TeamCheckins } from '@/components/race-home';
 import { TensionLayer } from '@/components/tension-layer';
 import { ProjectOverview } from '@/components/project-overview';
 import { ProjectRepo } from '@/components/github-issues';
+import { LearningReview } from '@/components/learning-review';
 import {
   ProjectWorkspace,
   type ProjectMeta,
@@ -743,6 +744,7 @@ function Dashboard({
                 </details>
               </section>
             )}
+            {tab === 'learn' && <LearningReview projectId={projectId} />}
             {tab === 'project' && (
               <ProjectOverview
                 state={state!}

@@ -1,4 +1,4 @@
-// 학습 확인 API(2026-10-15). 화면 설계 전이라 API만 있다.
+// 학습 확인 API(2026-10-15). 화면은 components/learning-review.tsx(2026-12-13).
 // - daily: 진행 중 프로젝트에서 그날(KST) 내 GitHub 커밋을 근거로 하루 1회 질문 → 답 → 채점.
 // - final: 완주·기한 종료 뒤 프로젝트 기간 전체 내 커밋을 근거로 한 번.
 // 건너뛰어도 감점하지 않는다(표시만). 기록은 본인만 본다.
@@ -108,10 +108,13 @@ export async function GET(request: Request) {
     const policy = await readPolicy(projectId);
     const lifecycle = effectiveLifecycle(policy, now);
     const history = await listOwnReviews(projectId, user.id);
+    const githubLogin = (await readGithubAccount(user.id))?.login ?? null;
     const todays = history.find((r) => r.kind === 'daily' && r.day === day) ?? null;
     const finalRow = history.find((r) => r.kind === 'final') ?? null;
     return reply({
-      link: linkView(await effectiveLink(projectId, user.id), (await readGithubAccount(user.id))?.login ?? null),
+      link: linkView(await effectiveLink(projectId, user.id), githubLogin),
+      // 저장소가 없어도 연결 여부를 보여주려고 따로 준다(화면 2026-12-13).
+      githubLogin,
       today: {
         // 진행 중인 프로젝트의 현재 멤버에게만 하루 1회 확인이 걸린다. 건너뛰어도 표시만 한다.
         due: lifecycle === 'active' && !me.left_at,

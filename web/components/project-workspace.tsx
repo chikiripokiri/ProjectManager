@@ -18,7 +18,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { Zap, ListTodo, FileText, Gauge, LogOut } from 'lucide-react';
+import { Zap, ListTodo, FileText, Gauge, LogOut, GraduationCap } from 'lucide-react';
 import {
   NativeSelect,
   NativeSelectOption,
@@ -34,6 +34,8 @@ export const workspaceViews = [
   { id: 'home' as View, label: '홈', icon: Gauge },
   { id: 'tasks' as View, label: '업무', icon: ListTodo },
   { id: 'project' as View, label: '프로젝트', icon: FileText },
+  // 학습 확인 화면(2026-12-13). API는 2026-10-15부터 있었다.
+  { id: 'learn' as View, label: '학습 확인', icon: GraduationCap },
 ];
 export type WorkspaceNav = {
   view: View;
